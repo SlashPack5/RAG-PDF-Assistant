@@ -8,7 +8,7 @@ sdk_version: 5.42.0
 app_file: app.py
 pinned: true
 hf_oauth: false
-short_description: Ask questions about any PDF using a Retrieval-Augmented Generation pipeline
+short_description: Ask questions from PDFs using RAG
 ---
 
 # RAG PDF Assistant
