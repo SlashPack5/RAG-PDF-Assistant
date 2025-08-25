@@ -9,12 +9,12 @@ from langchain_community.llms import HuggingFacePipeline
 from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
 
 # --- SETUP ONCE ---
-repo_id = "tiiuae/falcon-3b-instruct"  # public, smaller & faster
+repo_id = "tiiuae/falcon-3b"  # public, no token needed
 
 tokenizer = AutoTokenizer.from_pretrained(repo_id)
 model = AutoModelForCausalLM.from_pretrained(
     repo_id,
-    device_map="auto",   # will use GPU if available
+    device_map="auto",   # GPU if available
     torch_dtype="auto"
 )
 
