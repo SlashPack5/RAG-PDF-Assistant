@@ -11,14 +11,15 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
 # --- SETUP ONCE ---
 repo_id = "mistralai/Mistral-7B-Instruct-v0.3"
 
-tokenizer = AutoTokenizer.from_pretrained(repo_id, use_auth_token=True)
+# Load model and tokenizer (public model, no token needed)
+tokenizer = AutoTokenizer.from_pretrained(repo_id)
 model = AutoModelForCausalLM.from_pretrained(
     repo_id,
     device_map="cpu",   # CPU only
-    torch_dtype="auto",
-    use_auth_token=True
+    torch_dtype="auto"
 )
 
+# Create text generation pipeline
 text_gen_pipeline = pipeline(
     "text-generation",
     model=model,
@@ -28,6 +29,7 @@ text_gen_pipeline = pipeline(
     device_map="cpu"  # CPU only
 )
 
+# Wrap pipeline for LangChain
 hf_model = HuggingFacePipeline(pipeline=text_gen_pipeline)
 
 # --- Prompt Template ---
