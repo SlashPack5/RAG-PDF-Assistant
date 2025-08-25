@@ -18,7 +18,7 @@ This is a **web app that lets you ask questions about any PDF document**. It use
 1. Split PDFs into text chunks  
 2. Embed them into a vector store using FAISS  
 3. Retrieve relevant chunks for your query  
-4. Generate concise answers using a local LLM (Mistral-7B-Instruct)  
+4. Generate concise answers using a local LLM (**Falcon-3B-Instruct**)
 
 **Features:**
 - Upload any PDF and process it  

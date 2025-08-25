@@ -9,27 +9,24 @@ from langchain_community.llms import HuggingFacePipeline
 from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
 
 # --- SETUP ONCE ---
-repo_id = "mistralai/Mistral-7B-Instruct-v0.3"
+repo_id = "tiiuae/falcon-3b-instruct"  # public, smaller & faster
 
-# Load model and tokenizer (public model, no token needed)
 tokenizer = AutoTokenizer.from_pretrained(repo_id)
 model = AutoModelForCausalLM.from_pretrained(
     repo_id,
-    device_map="cpu",   # CPU only
+    device_map="auto",   # will use GPU if available
     torch_dtype="auto"
 )
 
-# Create text generation pipeline
 text_gen_pipeline = pipeline(
     "text-generation",
     model=model,
     tokenizer=tokenizer,
     max_length=500,
     temperature=0.1,
-    device_map="cpu"  # CPU only
+    device_map="auto"
 )
 
-# Wrap pipeline for LangChain
 hf_model = HuggingFacePipeline(pipeline=text_gen_pipeline)
 
 # --- Prompt Template ---
@@ -54,7 +51,7 @@ def process_pdf(file):
     
     embeddings = HuggingFaceBgeEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2",
-        model_kwargs={'device':'cpu'}  # CPU only
+        model_kwargs={'device':'auto'}  # GPU if available
     )
     
     vector_store = FAISS.from_documents(docs, embeddings)
