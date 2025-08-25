@@ -1,0 +1,6 @@
+gradio
+langchain-community
+transformers
+sentence-transformers
+faiss-cpu
+pypdf
